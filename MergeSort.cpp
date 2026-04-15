@@ -6,20 +6,24 @@ int b[100], c[100];
 void Distribute(int a[], int N, int &nb, int &nc, int k)
 {   
     int i, pa, pb, pc;
-    pa = pb = pc = 0;
+    pa = pb = pc = 0;  // pa , pb, pc là vị trí bắt đầu của mảng a, b, c 
     while (pa < N)
     {
         for (i=0; pa<N && i<k; i++, pa++, pb++)             
-            b[pb] = a[pa];
+            b[pb] = a[pa];   // tách từ mảng a sang b 
         for (i=0; pa<N && i<k; i++, pa++, pc++)             
-            c[pc] = a[pa];
+            c[pc] = a[pa];   // tách từ mảng a sang c
     }
-    nb = pb; nc = pc;
+    nb = pb; nc = pc; // do đi từ đầu đến cuối là pb và pc nhưng 2 biến này là biến tạm nên cần bàn giao lại
 }
 
 void Merge(int a[], int nb, int nc, int k)
 {   
     int p, pb, pc, ib, ic, kb, kc;  
+
+    // pb, pc chỉ số bắt đầu mảng b và c, làm mốc 
+    // ib, ic vị trí từng phần tử trong mảng b và c
+    // kb, kc : số lượng phần tử hiện tại.
     p = pb = pc = ib = ic = 0;
     
     while(nb > 0 && nc > 0) {  
